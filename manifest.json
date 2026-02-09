@@ -1,0 +1,24 @@
+{
+    "name": "Cyber Safety App",
+    "short_name": "Cyber Safety",
+    "description": "Learn cyber safety through simple stories. Protect yourself from online scams. Available in English, Tamil, and Hindi.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#1a1a2e",
+    "theme_color": "#1a1a2e",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%231a1a2e' width='192' height='192' rx='32'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='100'>🛡️</text></svg>",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["education", "health", "utilities"],
+    "lang": "en",
+    "dir": "ltr",
+    "prefer_related_applications": false,
+    "scope": "/",
+    "id": "/"
+}

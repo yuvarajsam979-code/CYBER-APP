@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cyber Safety">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="Learn cyber safety through simple stories. Protect yourself from online scams. Available in English, Tamil, and Hindi.">
+    <meta name="keywords" content="cyber safety, online scam, fraud awareness, OTP scam, UPI scam, bank fraud, cyber crime, India">
+    
+    <title>Cyber Safety - Stay Protected</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <!-- Language Selection Modal -->
+    <div id="languageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">🌐</div>
+            <h2 id="selectLanguageTitle">Select Your Language</h2>
+            <p id="selectLanguageSubtitle">மொழியைத் தேர்ந்தெடுக்கவும் / भाषा चुनें</p>
+            <div class="language-options">
+                <button class="lang-btn" onclick="setLanguage('en')">
+                    <span class="lang-icon">🇬🇧</span>
+                    <span>English</span>
+                </button>
+                <button class="lang-btn" onclick="setLanguage('ta')">
+                    <span class="lang-icon">🇮🇳</span>
+                    <span>தமிழ்</span>
+                </button>
+                <button class="lang-btn" onclick="setLanguage('hi')">
+                    <span class="lang-icon">🇮🇳</span>
+                    <span>हिंदी</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 id="appTitle">Cyber Safety</h1>
+            </div>
+            <div class="header-right">
+                <button class="lang-switch" onclick="showLanguageModal()">
+                    <span id="currentLangIcon">🌐</span>
+                    <span id="currentLangName">EN</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <button class="nav-btn active" onclick="showSection('home')" data-en="Home" data-ta="முகப்பு" data-hi="होम">
+                🏠 <span>Home</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('stories')" data-en="Stories" data-ta="கதைகள்" data-hi="कहानियाँ">
+                📖 <span>Stories</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('redflags')" data-en="Red Flags" data-ta="எச்சரிக்கை" data-hi="चेतावनी">
+                🚨 <span>Red Flags</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('help')" data-en="Help" data-ta="உதவி" data-hi="मदद">
+                🆘 <span>Help</span>
+            </button>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-icon">🛡️</div>
+                <h2 id="welcomeText">Welcome Friend!</h2>
+                <p id="homeSubtitle">Learn to stay safe from online scams</p>
+                <p id="tagline" class="tagline">Simple stories. Real examples. Stay safe!</p>
+                
+                <div class="hero-actions">
+                    <button class="primary-btn" onclick="showSection('stories')">
+                        📖 <span id="learnBtn">Let's Learn!</span>
+                    </button>
+                    <button class="secondary-btn" onclick="showSection('help')">
+                        🆘 <span id="helpBtn">Get Help</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-number">3</div>
+                    <div class="stat-label" id="statStories">Scam Stories</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🚨</div>
+                    <div class="stat-number">6</div>
+                    <div class="stat-label" id="statFlags">Red Flags</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📞</div>
+                    <div class="stat-number">4</div>
+                    <div class="stat-label" id="statHelps">Emergency Contacts</div>
+                </div>
+            </div>
+
+            <!-- Important Message -->
+            <div class="important-msg">
+                <div class="msg-icon">💡</div>
+                <p id="msgText">Share this app with your family and friends!</p>
+                <button class="share-btn" onclick="shareApp()">
+                    📤 <span id="shareBtn">Share Now</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Stories Section -->
+        <section id="stories" class="section">
+            <div class="section-header">
+                <h2>📖 <span id="storiesTitle">Real Scam Stories</span></h2>
+                <p id="storiesSubtitle">These really happened. Learn from others!</p>
+            </div>
+            
+            <div class="stories-container" id="storiesContainer">
+                <!-- Stories will be loaded here dynamically -->
+            </div>
+        </section>
+
+        <!-- Red Flags Section -->
+        <section id="redflags" class="section">
+            <div class="section-header">
+                <h2>🚨 <span id="redFlagsTitle">Red Flags - Danger Signs!</span></h2>
+                <p id="redFlagsSubtitle">If you see these → STOP and THINK!</p>
+            </div>
+
+            <div class="redflags-container" id="redFlagsContainer">
+                <!-- Red flags will be loaded here dynamically -->
+            </div>
+
+            <div class="important-reminder">
+                <div class="reminder-icon">⚠️</div>
+                <p id="reminderText">Remember: If someone asks for OTP, it's ALWAYS a scam!</p>
+            </div>
+        </section>
+
+        <!-- Help Section -->
+        <section id="help" class="section">
+            <div class="section-header">
+                <h2>🆘 <span id="helpTitle">Need Help? One-Tap Actions!</span></h2>
+                <p id="helpSubtitle">Don't panic! Here's what to do...</p>
+            </div>
+
+            <!-- Emergency Card -->
+            <div class="emergency-card">
+                <div class="emergency-icon">🚨</div>
+                <h3 id="moneyStolenTitle">Money Stolen?</h3>
+                <div class="emergency-steps" id="emergencySteps">
+                    <!-- Steps will be loaded dynamically -->
+                </div>
+                <button class="emergency-btn" onclick="callHelpline()">
+                    📞 <span id="callBtnText">Call 1930 Now</span>
+                </button>
+            </div>
+
+            <!-- Quick Contacts -->
+            <h3 class="contacts-title">📞 <span id="quickHelpTitle">Quick Help Numbers</span></h3>
+            <div class="contacts-container" id="contactsContainer">
+                <!-- Contacts will be loaded dynamically -->
+            </div>
+
+            <!-- Prevention Tips -->
+            <div class="prevention-card">
+                <div class="prevention-icon">🛡️</div>
+                <h3 id="staySafeTitle">How to Stay Safe</h3>
+                <div class="prevention-tips" id="preventionTips">
+                    <!-- Tips will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p id="footerText">Stay Safe. Stay Informed. Share with Family! 💙</p>
+        </footer>
+    </div>
+
+    <!-- Story Modal -->
+    <div id="storyModal" class="modal hidden">
+        <div class="modal-content story-modal-content">
+            <button class="modal-close" onclick="closeStoryModal()">✕</button>
+            <div class="story-modal-header">
+                <span id="modalStoryIcon" class="modal-story-icon"></span>
+                <h2 id="modalStoryTitle"></h2>
+            </div>
+            <div class="story-modal-body" id="modalStoryContent">
+            </div>
+            <div class="story-modal-footer">
+                <div class="lesson-box" id="lessonBox">
+                    <span id="lessonIcon">🎯</span>
+                    <span id="lessonText"></span>
+                </div>
+                <button class="close-btn" onclick="closeStoryModal()">
+                    ✓ <span id="gotItBtn">Got It!</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        // Register Service Worker for PWA functionality
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('✅ Service Worker registered successfully:', registration.scope);
+                        
+                        // Check for updates
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            console.log('🔄 New Service Worker found:', newWorker);
+                            
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    // New content is available
+                                    console.log('📦 New content available, refresh to update');
+                                    
+                                    // Show update notification
+                                    if (confirm('New version available! Update now?')) {
+                                        window.location.reload();
+                                    }
+                                }
+                            });
+                        });
+                    })
+                    .catch((error) => {
+                        console.error('❌ Service Worker registration failed:', error);
+                    });
+            });
+        }
+        
+        // Handle PWA install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            console.log('📱 App can be installed');
+        });
+        
+        async function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log('📱 Install outcome:', outcome);
+                deferredPrompt = null;
+            }
+        }
+    </script>
+</body>
+</html>

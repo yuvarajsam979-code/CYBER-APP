@@ -1,0 +1,30 @@
+{
+  "name": "cyber-safety-app",
+  "version": "1.0.0",
+  "description": "A web app for cyber safety awareness with multi-language support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "cyber-safety",
+    "awareness",
+    "pwa",
+    "mobile-app",
+    "education"
+  ],
+  "author": "Cyber Safety Team",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/cybersafety/app/issues"
+  },
+  "homepage": "https://github.com/cybersafety/app#readme",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
+
